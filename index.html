@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- 
+  Nama  : Dimas Indrawijaya
+  NPM   : 2510631170032
+  Kelas : 3B
+-->
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktikum Modul 5 - Bootstrap 5</title>
+  <!-- 5.1 Menghubungkan CSS Bootstrap 5 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 5.7 Navbar Responsif -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Praktikum PBW</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tabel">Data Mahasiswa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#formulir">Formulir</a></li>
+        </ul>
+        <!-- 5.9 Tombol sederhana untuk mencoba Dark Mode Bootstrap 5.3 -->
+        <button type="button" class="btn btn-outline-light btn-sm" id="btnTheme">
+          Mode Gelap
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 5.1 Container Utama -->
+  <div class="container my-4" id="beranda">
+
+    <!-- 5.4 Alert Dismissible -->
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+      <strong>Info Praktikum:</strong> Halaman ini dibuat untuk mencoba komponen dasar Bootstrap 5 pada Modul 05 PBW.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- 5.3 Typography & 5.4 Hero -->
+    <div class="p-4 mb-4 bg-body-tertiary rounded-3 border">
+      <h1 class="fw-bold text-primary">Latihan Bootstrap 5 <span class="badge bg-success fs-6">Modul 05</span></h1>
+      <p class="lead mb-3">
+        Mencoba sistem grid responsif, komponen antarmuka, tabel, modal, dan validasi formulir tanpa menulis CSS manual.
+      </p>
+      <!-- 5.5 Buttons & 5.8 Pemicu Modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalInfo">
+        Lihat Info Modul
+      </button>
+      <a href="#formulir" class="btn btn-outline-secondary ms-2">Isi Formulir</a>
+    </div>
+
+    <!-- 5.2 Grid System (12 Kolom: 8 Kolom Utama + 4 Kolom Sidebar) -->
+    <div class="row g-4">
+
+      <!-- Kolom Utama (Lebar 8/12 pada layar >= 768px) -->
+      <div class="col-md-8">
+
+        <!-- 5.7 Cards & 5.5 Progress Bar -->
+        <div class="card mb-4">
+          <div class="card-header fw-semibold">Progres Latihan Praktikum</div>
+          <div class="card-body">
+            <h5 class="card-title">Pemrograman Berbasis Platform Web</h5>
+            <p class="card-text">
+              Status penyelesaian latihan modul dari HTML, CSS, JavaScript, PHP, hingga Bootstrap 5.
+            </p>
+            <div class="progress mb-3" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bg-info text-dark fw-semibold" style="width: 80%">80% (Modul 5 dari 6)</div>
+            </div>
+            <span class="badge bg-primary">Grid System</span>
+            <span class="badge bg-secondary">Navbar</span>
+            <span class="badge bg-success">Card</span>
+            <span class="badge bg-warning text-dark">Form</span>
+          </div>
+        </div>
+
+        <!-- 5.3 Tables -->
+        <div class="card" id="tabel">
+          <div class="card-header fw-semibold">Contoh Tabel Mahasiswa (BS5 Table)</div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover table-bordered mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th>No</th>
+                    <th>NPM</th>
+                    <th>Nama Mahasiswa</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>2510631170026</td>
+                    <td>Anandya Giri Ramadhan</td>
+                    <td><span class="badge bg-success">Hadir</span></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>2510631170032</td>
+                    <td>Dimas Indrawijaya</td>
+                    <td><span class="badge bg-success">Hadir</span></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>2510631170050</td>
+                    <td>Roihan Fakhri</td>
+                    <td><span class="badge bg-success">Hadir</span></td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>2510631170063</td>
+                    <td>Farid Rahman Arrasy</td>
+                    <td><span class="badge bg-warning text-dark">Izin</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar (Lebar 4/12 pada layar >= 768px) -->
+      <div class="col-md-4">
+
+        <!-- 5.6 List Group -->
+        <div class="card mb-4">
+          <div class="card-header fw-semibold">Materi yang Dicoba</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item active">5.1–5.2 Container &amp; Grid</li>
+            <li class="list-group-item">5.3 Typography &amp; Table</li>
+            <li class="list-group-item">5.4–5.5 Alert, Button &amp; Progress</li>
+            <li class="list-group-item">5.6–5.8 List Group, Card &amp; Modal</li>
+            <li class="list-group-item">5.10–5.12 Form &amp; Validation</li>
+          </ul>
+        </div>
+
+        <!-- 5.10, 5.11, 5.12 Forms, Select, Switch, Input Group, Floating Labels & Validation -->
+        <div class="card" id="formulir">
+          <div class="card-header fw-semibold">Form Pendaftaran Praktikum</div>
+          <div class="card-body">
+            <form class="needs-validation" id="formPraktikum" novalidate>
+
+              <!-- 5.12 Floating Label -->
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="namaMhs" placeholder="Nama Lengkap" required>
+                <label for="namaMhs">Nama Lengkap</label>
+                <div class="invalid-feedback">Nama wajib diisi!</div>
+              </div>
+
+              <!-- 5.11 Input Group -->
+              <div class="input-group mb-3">
+                <span class="input-group-text">@</span>
+                <input type="text" class="form-control" id="username" placeholder="Username GitHub" required>
+                <div class="invalid-feedback">Username wajib diisi!</div>
+              </div>
+
+              <!-- 5.10 Select Menu -->
+              <div class="mb-3">
+                <label for="prodi" class="form-label">Program Studi</label>
+                <select class="form-select" id="prodi" required>
+                  <option value="" selected disabled>Pilih Program Studi</option>
+                  <option value="IF">Informatika</option>
+                  <option value="SI">Sistem Informasi</option>
+                </select>
+                <div class="invalid-feedback">Pilih salah satu program studi!</div>
+              </div>
+
+              <!-- 5.11 Form Switch -->
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="notifSwitch" checked>
+                <label class="form-check-label" for="notifSwitch">Aktifkan Notifikasi Tugas</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Kirim Data</button>
+            </form>
+            <div id="hasilForm" class="alert alert-success mt-3 d-none mb-0"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.8 Modal Komponen -->
+  <div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="modalInfoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalInfoLabel">Tentang Praktikum Modul 05</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Modal ini menggunakan komponen JavaScript bawaan Bootstrap 5 (<code>bootstrap.bundle.min.js</code>) tanpa memerlukan jQuery.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer sederhana -->
+  <footer class="text-center text-muted py-3 border-top mt-4">
+    <small>Praktikum PBW: Modul 05 Bootstrap</small>
+    <p>&copy; Kelas 3B &mdash; Dimas Indrawijaya</p>
+  </footer>
+
+  <!-- 5.1 Menghubungkan JS Bootstrap 5 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle Dark Mode (5.9)
+    const btnTheme = document.getElementById('btnTheme');
+    btnTheme.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-bs-theme') === 'dark';
+      html.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      btnTheme.textContent = isDark ? 'Mode Gelap' : 'Mode Terang';
+    });
+
+    // Validasi Form Bootstrap (5.12)
+    const form = document.getElementById('formPraktikum');
+    const hasilForm = document.getElementById('hasilForm');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        event.stopPropagation();
+        hasilForm.classList.add('d-none');
+      } else {
+        const nama = document.getElementById('namaMhs').value;
+        hasilForm.textContent = `Data atas nama ${nama} valid dan siap dikirim!`;
+        hasilForm.classList.remove('d-none');
+      }
+      form.classList.add('was-validated');
+    });
+  </script>
+</body>
+</html>
